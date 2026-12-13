@@ -10,7 +10,9 @@ const AI_PATTERNS = [
   { key: 'C2PA / Content Credentials', regex: /c2pa|jumb|contentcredentials|c2ma|c2cl|c2cs|cai:/i },
   { key: 'IPTC DigitalSourceType (AI)', regex: /DigitalSourceType|trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia|algorithmicMedia/i },
   { key: 'Adobe Generative AI / Firefly', regex: /Generative\s*(Fill|Remove|Expand)|Adobe\s*Firefly|firefly|com\.adobe\.firefly/i },
-  { key: 'AI Generation Prompt / Workflow', regex: /Stable\s*Diffusion|ComfyUI|Midjourney|DALL-E|Negative prompt:|Steps:\s*\d+/i }
+  { key: 'OpenAI / ChatGPT', regex: /\bOpenAI\b|\bChatGPT\b|\bGPT-?4o\b|GPT\s*Image|DALL[·\- ]?E/i },
+  { key: 'Google Gemini / Imagen', regex: /\bGemini\b|Google\s*AI|Made\s+with\s+Google\s+AI|\bImagen\b|\bSynthID\b/i },
+  { key: 'AI Generation Prompt / Workflow', regex: /Stable\s*Diffusion|ComfyUI|Midjourney|Negative prompt:|Steps:\s*\d+/i }
 ];
 
 function detectAIPatterns(text) {

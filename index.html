@@ -19,7 +19,7 @@
         </div>
         <div>
           <h1>CleanC2PA</h1>
-          <p class="subtitle">Xóa nhãn AI &amp; Content Credentials (C2PA) từ Adobe Lightroom / Photoshop</p>
+          <p class="subtitle">Xóa nhãn AI &amp; Content Credentials (C2PA) từ Adobe Lightroom / Photoshop, ChatGPT &amp; Gemini</p>
         </div>
       </div>
 
@@ -39,7 +39,7 @@
         </svg>
       </div>
       <div class="info-text">
-        <strong>Xóa Lossless (Không nén lại ảnh):</strong> Khi dùng <em>Generative Remove</em> hoặc <em>Generative Fill</em> trong Lightroom/Photoshop, Adobe sẽ nhúng khối <code>C2PA / JUMBF</code> và thẻ XMP <code>DigitalSourceType</code> khiến Facebook/Instagram gắn nhãn "Thông tin AI". Công cụ này gỡ bỏ trực tiếp các phân đoạn nhị phân đó mà <strong>giữ nguyên 100% điểm ảnh &amp; hệ màu ICC gốc</strong>.
+        <strong>Xóa Lossless (Không nén lại ảnh):</strong> Khi tạo hoặc chỉnh sửa ảnh bằng <em>Adobe Lightroom/Photoshop</em> (Generative Fill/Remove), <em>ChatGPT (OpenAI)</em> hay <em>Gemini (Google AI)</em>, hệ thống thường nhúng khối <code>C2PA / JUMBF</code> và thẻ metadata <code>DigitalSourceType</code> khiến Facebook/Instagram gắn nhãn "Thông tin AI". Công cụ này gỡ bỏ trực tiếp các phân đoạn metadata đó mà <strong>giữ nguyên 100% điểm ảnh &amp; hệ màu ICC gốc</strong> <em>(không tác động tới watermark nhúng trong điểm ảnh như SynthID)</em>.
       </div>
     </section>
 
@@ -52,7 +52,7 @@
           <span class="badge badge-recommend">Khuyên dùng</span>
         </div>
         <p class="mode-desc">
-          Xóa khối C2PA (<code>APP11</code>, <code>caBX</code>, <code>C2PA</code>) và thẻ XMP gắn nhãn AI (<code>DigitalSourceType</code>, <code>Generative Fill/Remove</code>, <code>Firefly</code>). <strong>Giữ nguyên EXIF máy ảnh</strong> (ISO, khẩu độ, ống kính) &amp; ICC Profile.
+          Xóa khối C2PA (<code>APP11</code>, <code>caBX</code>, <code>C2PA</code>) và thẻ metadata gắn nhãn AI (<code>DigitalSourceType</code>, <code>Adobe Firefly</code>, <code>ChatGPT / OpenAI</code>, <code>Gemini / Imagen</code>). <strong>Giữ nguyên EXIF máy ảnh</strong> (ISO, khẩu độ, ống kính) &amp; ICC Profile.
         </p>
       </label>
 
@@ -170,7 +170,7 @@
     </section>
 
     <footer class="footer">
-      <span>CleanC2PA — Xử lý nhị phân trực tiếp cho JPEG (APP11/XMP), PNG (caBX/iTXt), WebP (C2PA/XMP).</span>
+      <span>CleanC2PA — Xử lý nhị phân trực tiếp cho JPEG (APP11/XMP), PNG (caBX/iTXt/tEXt), WebP (C2PA/XMP).</span>
     </footer>
   </div>
 
