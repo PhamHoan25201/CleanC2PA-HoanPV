@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CleanC2PA — Xóa Metadata AI & Content Credentials (C2PA)</title>
+  <title>CleanC2PA — Gỡ Nhãn "Thông Tin AI" Trước Khi Đăng Ảnh</title>
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
@@ -18,52 +18,72 @@
           </svg>
         </div>
         <div>
-          <h1>CleanC2PA</h1>
-          <p class="subtitle">Xóa nhãn AI &amp; Content Credentials (C2PA) từ Adobe Lightroom / Photoshop, ChatGPT &amp; Gemini</p>
+          <div class="brand-title-row">
+            <h1>CleanC2PA</h1>
+            <span class="brand-by">A Product By HoanPV</span>
+          </div>
+          <p class="subtitle">Gỡ nhãn “Thông tin AI” trước khi đăng ảnh lên Facebook, Instagram, Threads</p>
         </div>
       </div>
 
-      <div class="privacy-badge" title="Mọi thao tác xử lý nhị phân đều chạy trực tiếp trên máy của bạn bằng JavaScript">
+      <div class="privacy-badge" title="Ảnh được xử lý trực tiếp trên điện thoại hoặc máy tính của bạn, không tải lên máy chủ">
         <span class="dot"></span>
-        100% cục bộ — Không tải ảnh lên server
+        Chạy ngay trên máy — Không gửi ảnh ra ngoài
       </div>
     </header>
 
-    <!-- Info Banner -->
-    <section class="info-banner">
-      <div class="info-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="12" y1="16" x2="12" y2="12"/>
-          <line x1="12" y1="8" x2="12.01" y2="8"/>
-        </svg>
+    <!-- How to use (3 simple steps) -->
+    <section class="guide-section" aria-label="Hướng dẫn sử dụng">
+      <div class="guide-header">
+        <span class="guide-title">Hướng dẫn sử dụng (3 bước đơn giản)</span>
+        <span class="guide-note">Giữ nguyên 100% độ nét &amp; màu gốc • Không nén lại ảnh</span>
       </div>
-      <div class="info-text">
-        <strong>Xóa Lossless (Không nén lại ảnh):</strong> Khi tạo hoặc chỉnh sửa ảnh bằng <em>Adobe Lightroom/Photoshop</em> (Generative Fill/Remove), <em>ChatGPT (OpenAI)</em> hay <em>Gemini (Google AI)</em>, hệ thống thường nhúng khối <code>C2PA / JUMBF</code> và thẻ metadata <code>DigitalSourceType</code> khiến Facebook/Instagram gắn nhãn "Thông tin AI". Công cụ này gỡ bỏ trực tiếp các phân đoạn metadata đó mà <strong>giữ nguyên 100% điểm ảnh &amp; hệ màu ICC gốc</strong> <em>(không tác động tới watermark nhúng trong điểm ảnh như SynthID)</em>.
+      <div class="guide-steps">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Chọn ảnh cần gỡ nhãn</strong>
+            <p>Chọn 1 ảnh, nhiều ảnh hoặc cả thư mục đã chỉnh sửa từ Lightroom, Photoshop, ChatGPT hay Gemini.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Bấm “Gỡ nhãn AI”</strong>
+            <p>Hệ thống tự động xóa thẻ đánh dấu AI ẩn trong ảnh để mạng xã hội không hiện nhãn “Nội dung do AI tạo”.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Tải ảnh về và đăng</strong>
+            <p>Bấm <em>Tải ảnh</em> (trên iPhone chọn <em>Lưu hình ảnh</em>) hoặc tải tất cả thành file ZIP rồi đăng bình thường.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Cleaning Mode Selector -->
-    <section class="mode-section" aria-label="Chế độ xóa metadata">
+    <section class="mode-section" aria-label="Chế độ xử lý ảnh">
       <label class="mode-card active" data-mode="ai-only">
         <input type="radio" name="cleanMode" value="ai-only" checked />
         <div class="mode-header">
-          <span class="mode-title">Chỉ xóa AI &amp; C2PA</span>
+          <span class="mode-title">Chỉ gỡ nhãn AI</span>
           <span class="badge badge-recommend">Khuyên dùng</span>
         </div>
         <p class="mode-desc">
-          Xóa khối C2PA (<code>APP11</code>, <code>caBX</code>, <code>C2PA</code>) và thẻ metadata gắn nhãn AI (<code>DigitalSourceType</code>, <code>Adobe Firefly</code>, <code>ChatGPT / OpenAI</code>, <code>Gemini / Imagen</code>). <strong>Giữ nguyên EXIF máy ảnh</strong> (ISO, khẩu độ, ống kính) &amp; ICC Profile.
+          Xóa các dấu vết khiến Facebook, Instagram gắn nhãn <strong>“Nội dung do AI tạo”</strong> (từ Lightroom, Photoshop, ChatGPT, Gemini). <strong>Vẫn giữ thông tin máy ảnh</strong> và màu sắc gốc.
         </p>
       </label>
 
       <label class="mode-card" data-mode="all">
         <input type="radio" name="cleanMode" value="all" />
         <div class="mode-header">
-          <span class="mode-title">Xóa toàn bộ Metadata</span>
-          <span class="badge badge-neutral">Triệt để</span>
+          <span class="mode-title">Xóa sạch mọi thông tin ẩn</span>
+          <span class="badge badge-neutral">Riêng tư tối đa</span>
         </div>
         <p class="mode-desc">
-          Xóa sạch C2PA, AI, EXIF, GPS, XMP, IPTC và ghi chú ẩn. Chỉ giữ lại dữ liệu điểm ảnh gốc và <strong>ICC Color Profile</strong> để không bị lệch màu.
+          Xóa sạch nhãn AI cùng vị trí chụp (GPS), ngày chụp, tên máy ảnh và ghi chú ẩn. Ảnh vẫn <strong>giữ nguyên 100% độ nét và màu gốc</strong>.
         </p>
       </label>
     </section>
@@ -81,8 +101,8 @@
             <line x1="12" y1="3" x2="12" y2="15"/>
           </svg>
         </div>
-        <h2>Kéo thả ảnh hoặc cả thư mục vào đây</h2>
-        <p>Hỗ trợ <strong>JPEG (.jpg, .jpeg)</strong>, <strong>PNG (.png)</strong>, <strong>WebP (.webp)</strong> — giữ nguyên cấu trúc thư mục khi xuất ZIP</p>
+        <h2>Chọn hoặc kéo thả ảnh vào đây</h2>
+        <p>Hỗ trợ ảnh <strong>JPG</strong>, <strong>PNG</strong>, <strong>WebP</strong> — chọn nhiều ảnh hoặc cả thư mục cùng lúc</p>
 
         <div class="upload-actions">
           <button type="button" id="btnSelectFiles" class="btn btn-primary">
@@ -97,7 +117,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
             </svg>
-            Chọn thư mục ảnh
+            Chọn thư mục
           </button>
         </div>
       </div>
@@ -112,15 +132,15 @@
           <strong id="statTotal" class="stat-value">0</strong>
         </div>
         <div class="stat-card stat-warn">
-          <span class="stat-label">Phát hiện C2PA / AI</span>
+          <span class="stat-label">Có nhãn AI</span>
           <strong id="statDetected" class="stat-value">0</strong>
         </div>
         <div class="stat-card stat-success">
-          <span class="stat-label">Đã làm sạch</span>
+          <span class="stat-label">Đã gỡ xong</span>
           <strong id="statCleaned" class="stat-value">0</strong>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Metadata đã xóa</span>
+          <span class="stat-label">Thông tin ẩn đã xóa</span>
           <strong id="statSaved" class="stat-value">0 B</strong>
         </div>
       </div>
@@ -129,9 +149,9 @@
       <div class="toolbar">
         <div class="filter-tabs" role="tablist">
           <button type="button" class="tab active" data-filter="all">Tất cả <span id="countAll" class="tab-count">0</span></button>
-          <button type="button" class="tab" data-filter="ai">Có nhãn AI/C2PA <span id="countAi" class="tab-count">0</span></button>
-          <button type="button" class="tab" data-filter="cleaned">Đã làm sạch <span id="countCleaned" class="tab-count">0</span></button>
-          <button type="button" class="tab" data-filter="clean">Không có AI <span id="countClean" class="tab-count">0</span></button>
+          <button type="button" class="tab" data-filter="ai">Có nhãn AI <span id="countAi" class="tab-count">0</span></button>
+          <button type="button" class="tab" data-filter="cleaned">Đã gỡ xong <span id="countCleaned" class="tab-count">0</span></button>
+          <button type="button" class="tab" data-filter="clean">Ảnh sạch sẵn <span id="countClean" class="tab-count">0</span></button>
         </div>
 
         <div class="toolbar-actions">
@@ -140,7 +160,7 @@
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
               <path d="M9 12l2 2 4-4"/>
             </svg>
-            <span id="btnCleanAllText">Xóa Metadata AI</span>
+            <span id="btnCleanAllText">Gỡ nhãn AI</span>
           </button>
           <button type="button" id="btnDownloadZip" class="btn btn-success" disabled>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -170,7 +190,7 @@
     </section>
 
     <footer class="footer">
-      <span>CleanC2PA — Xử lý nhị phân trực tiếp cho JPEG (APP11/XMP), PNG (caBX/iTXt/tEXt), WebP (C2PA/XMP).</span>
+      <span><strong>A Product By HoanPV</strong> • CleanC2PA — Gỡ nhãn “Thông tin AI” nhanh chóng, riêng tư, giữ nguyên 100% chất lượng ảnh gốc.</span>
     </footer>
   </div>
 

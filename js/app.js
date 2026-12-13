@@ -332,8 +332,8 @@ function updateButtons() {
   btnCleanAll.disabled = state.isProcessing || supportedCount === 0;
   btnCleanAllText.textContent =
     state.mode === 'ai-only'
-      ? `Xóa Metadata AI (${supportedCount} ảnh)`
-      : `Xóa toàn bộ Metadata (${supportedCount} ảnh)`;
+      ? `Gỡ nhãn AI (${supportedCount} ảnh)`
+      : `Xóa sạch thông tin ẩn (${supportedCount} ảnh)`;
 
   btnDownloadZip.disabled = state.isProcessing || cleanedCount === 0;
   btnClearList.disabled = state.isProcessing;
@@ -378,15 +378,13 @@ function render() {
 
       if (isCleaned) {
         const saved = item.cleanedResult?.bytesRemoved || 0;
-        chips.push(`<span class="chip chip-success">Đã xóa sạch${saved > 0 ? ` (-${formatBytes(saved)})` : ''}</span>`);
-      } else if (item.info.hasC2pa) {
-        chips.push(`<span class="chip chip-danger">Phát hiện C2PA</span>`);
-      } else if (item.info.hasAiTags) {
-        chips.push(`<span class="chip chip-warn">Phát hiện nhãn AI</span>`);
+        chips.push(`<span class="chip chip-success">Đã gỡ sạch${saved > 0 ? ` (-${formatBytes(saved)})` : ''}</span>`);
+      } else if (item.info.hasC2pa || item.info.hasAiTags) {
+        chips.push(`<span class="chip chip-danger">Có nhãn AI</span>`);
       } else if (item.info.unsupported) {
         chips.push(`<span class="chip">Không hỗ trợ</span>`);
       } else {
-        chips.push(`<span class="chip chip-success">Không thấy nhãn AI</span>`);
+        chips.push(`<span class="chip chip-success">Ảnh sạch sẵn</span>`);
       }
 
       if (item.info.hasExif) {
@@ -421,7 +419,7 @@ function render() {
             ${
               isCleaned
                 ? `<button type="button" class="btn btn-success btn-sm" data-action="download" data-id="${item.id}">Tải ảnh</button>`
-                : `<button type="button" class="btn btn-secondary btn-sm" data-action="clean-one" data-id="${item.id}" ${item.info.unsupported ? 'disabled' : ''}>Xóa ngay</button>`
+                : `<button type="button" class="btn btn-secondary btn-sm" data-action="clean-one" data-id="${item.id}" ${item.info.unsupported ? 'disabled' : ''}>Gỡ ngay</button>`
             }
           </div>
         </div>
