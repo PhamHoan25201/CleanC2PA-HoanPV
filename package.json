@@ -1,0 +1,10 @@
+{
+  "name": "clean-c2pa",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lossless client-side web app to strip C2PA Content Credentials & Adobe AI metadata from images and folders.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

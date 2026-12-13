@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanC2PA — Xóa Metadata AI & Content Credentials (C2PA)</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>CleanC2PA</h1>
+          <p class="subtitle">Xóa nhãn AI &amp; Content Credentials (C2PA) từ Adobe Lightroom / Photoshop</p>
+        </div>
+      </div>
+
+      <div class="privacy-badge" title="Mọi thao tác xử lý nhị phân đều chạy trực tiếp trên máy của bạn bằng JavaScript">
+        <span class="dot"></span>
+        100% cục bộ — Không tải ảnh lên server
+      </div>
+    </header>
+
+    <!-- Info Banner -->
+    <section class="info-banner">
+      <div class="info-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+      </div>
+      <div class="info-text">
+        <strong>Xóa Lossless (Không nén lại ảnh):</strong> Khi dùng <em>Generative Remove</em> hoặc <em>Generative Fill</em> trong Lightroom/Photoshop, Adobe sẽ nhúng khối <code>C2PA / JUMBF</code> và thẻ XMP <code>DigitalSourceType</code> khiến Facebook/Instagram gắn nhãn "Thông tin AI". Công cụ này gỡ bỏ trực tiếp các phân đoạn nhị phân đó mà <strong>giữ nguyên 100% điểm ảnh &amp; hệ màu ICC gốc</strong>.
+      </div>
+    </section>
+
+    <!-- Cleaning Mode Selector -->
+    <section class="mode-section" aria-label="Chế độ xóa metadata">
+      <label class="mode-card active" data-mode="ai-only">
+        <input type="radio" name="cleanMode" value="ai-only" checked />
+        <div class="mode-header">
+          <span class="mode-title">Chỉ xóa AI &amp; C2PA</span>
+          <span class="badge badge-recommend">Khuyên dùng</span>
+        </div>
+        <p class="mode-desc">
+          Xóa khối C2PA (<code>APP11</code>, <code>caBX</code>, <code>C2PA</code>) và thẻ XMP gắn nhãn AI (<code>DigitalSourceType</code>, <code>Generative Fill/Remove</code>, <code>Firefly</code>). <strong>Giữ nguyên EXIF máy ảnh</strong> (ISO, khẩu độ, ống kính) &amp; ICC Profile.
+        </p>
+      </label>
+
+      <label class="mode-card" data-mode="all">
+        <input type="radio" name="cleanMode" value="all" />
+        <div class="mode-header">
+          <span class="mode-title">Xóa toàn bộ Metadata</span>
+          <span class="badge badge-neutral">Triệt để</span>
+        </div>
+        <p class="mode-desc">
+          Xóa sạch C2PA, AI, EXIF, GPS, XMP, IPTC và ghi chú ẩn. Chỉ giữ lại dữ liệu điểm ảnh gốc và <strong>ICC Color Profile</strong> để không bị lệch màu.
+        </p>
+      </label>
+    </section>
+
+    <!-- Upload Dropzone -->
+    <section id="dropzone" class="dropzone" tabindex="0" aria-label="Khu vực kéo thả ảnh hoặc thư mục">
+      <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden />
+      <input type="file" id="folderInput" webkitdirectory directory multiple hidden />
+
+      <div class="dropzone-content">
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <h2>Kéo thả ảnh hoặc cả thư mục vào đây</h2>
+        <p>Hỗ trợ <strong>JPEG (.jpg, .jpeg)</strong>, <strong>PNG (.png)</strong>, <strong>WebP (.webp)</strong> — giữ nguyên cấu trúc thư mục khi xuất ZIP</p>
+
+        <div class="upload-actions">
+          <button type="button" id="btnSelectFiles" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            Chọn ảnh
+          </button>
+          <button type="button" id="btnSelectFolder" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            Chọn thư mục ảnh
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace (Hidden until files are added) -->
+    <section id="workspace" class="workspace hidden">
+      <!-- Stats Row -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Tổng số ảnh</span>
+          <strong id="statTotal" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card stat-warn">
+          <span class="stat-label">Phát hiện C2PA / AI</span>
+          <strong id="statDetected" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card stat-success">
+          <span class="stat-label">Đã làm sạch</span>
+          <strong id="statCleaned" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Metadata đã xóa</span>
+          <strong id="statSaved" class="stat-value">0 B</strong>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="tab active" data-filter="all">Tất cả <span id="countAll" class="tab-count">0</span></button>
+          <button type="button" class="tab" data-filter="ai">Có nhãn AI/C2PA <span id="countAi" class="tab-count">0</span></button>
+          <button type="button" class="tab" data-filter="cleaned">Đã làm sạch <span id="countCleaned" class="tab-count">0</span></button>
+          <button type="button" class="tab" data-filter="clean">Không có AI <span id="countClean" class="tab-count">0</span></button>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" id="btnCleanAll" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span id="btnCleanAllText">Xóa Metadata AI</span>
+          </button>
+          <button type="button" id="btnDownloadZip" class="btn btn-success" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Tải tất cả (.ZIP)
+          </button>
+          <button type="button" id="btnClearList" class="btn btn-ghost">Xóa danh sách</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress-info">
+          <span id="progressLabel">Đang xử lý...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- File List -->
+      <div id="fileList" class="file-list"></div>
+    </section>
+
+    <footer class="footer">
+      <span>CleanC2PA — Xử lý nhị phân trực tiếp cho JPEG (APP11/XMP), PNG (caBX/iTXt), WebP (C2PA/XMP).</span>
+    </footer>
+  </div>
+
+  <!-- Metadata Inspection Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">Chi tiết Metadata</h3>
+          <p id="modalPath" class="modal-path"></p>
+        </div>
+        <button type="button" id="btnCloseModal" class="btn-icon" aria-label="Đóng">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
