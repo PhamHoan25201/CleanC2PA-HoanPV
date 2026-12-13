@@ -11,6 +11,7 @@ const state = {
 };
 
 let nextId = 1;
+let modalBlobUrl = null;
 
 // DOM elements
 const dropzone = document.getElementById('dropzone');
@@ -86,6 +87,13 @@ function getMimeType(format, fallback) {
 
 function nextFrame() {
   return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+function isIOS() {
+  return (
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  );
 }
 
 // Recursive folder reading for Drag & Drop
@@ -207,17 +215,62 @@ function downloadBlob(blob, filename) {
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
+  a.rel = 'noopener';
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function openIosSaveModal(blob, filename) {
+  if (modalBlobUrl) {
+    URL.revokeObjectURL(modalBlobUrl);
+    modalBlobUrl = null;
+  }
+  modalBlobUrl = URL.createObjectURL(blob);
+  modalTitle.textContent = 'Lưu ảnh trên iPhone';
+  modalPath.textContent = filename;
+  modalBody.innerHTML = `
+    <div class="detail-box">
+      <span>Hướng dẫn nhanh</span>
+      <strong>Nhấn giữ vào ảnh bên dưới rồi chọn "Lưu vào Ảnh" (Save to Photos), hoặc bấm nút tải trực tiếp.</strong>
+    </div>
+    <div style="text-align:center;">
+      <img src="${modalBlobUrl}" alt="${escapeHtml(filename)}" style="max-width:100%;max-height:55vh;border-radius:10px;border:1px solid var(--border);object-fit:contain;" />
+    </div>
+    <div style="display:flex;justify-content:center;gap:10px;">
+      <a href="${modalBlobUrl}" download="${escapeHtml(filename)}" class="btn btn-success" style="text-decoration:none;">Tải file về Tệp</a>
+    </div>
+  `;
+  modalOverlay.classList.remove('hidden');
+}
+
+async function saveFile(blob, filename, { allowPreviewFallback = false } = {}) {
+  if (isIOS()) {
+    if (typeof navigator.share === 'function' && typeof File === 'function') {
+      const file = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+      if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: filename });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+    }
+    if (allowPreviewFallback) {
+      openIosSaveModal(blob, filename);
+      return;
+    }
+  }
+  downloadBlob(blob, filename);
 }
 
 function downloadSingleItem(item) {
   if (!item.cleanedBytes) return;
   const mime = getMimeType(item.info.format, item.file.type);
   const blob = new Blob([item.cleanedBytes], { type: mime });
-  downloadBlob(blob, item.file.name);
+  saveFile(blob, item.file.name, { allowPreviewFallback: true });
 }
 
 async function downloadAllAsZip() {
@@ -225,21 +278,21 @@ async function downloadAllAsZip() {
   if (!ready.length) return;
 
   btnDownloadZip.disabled = true;
-  showProgress(true, `Đang đóng gói ${ready.length} ảnh thành file ZIP...`, 50);
-  await nextFrame();
+  try {
+    const entries = ready.map((it) => ({
+      name: it.relativePath,
+      data: it.cleanedBytes
+    }));
 
-  const entries = ready.map((it) => ({
-    name: it.relativePath,
-    data: it.cleanedBytes
-  }));
-
-  const zipBytes = createZip(entries);
-  const blob = new Blob([zipBytes], { type: 'application/zip' });
-  const stamp = new Date().toISOString().slice(0, 10);
-  downloadBlob(blob, `CleanC2PA_${stamp}.zip`);
-
-  showProgress(false);
-  updateButtons();
+    // Build ZIP synchronously to preserve user gesture on iOS Safari
+    const zipBytes = createZip(entries);
+    const blob = new Blob([zipBytes], { type: 'application/zip' });
+    const stamp = new Date().toISOString().slice(0, 10);
+    await saveFile(blob, `CleanC2PA_${stamp}.zip`);
+  } finally {
+    showProgress(false);
+    updateButtons();
+  }
 }
 
 function clearAll() {
@@ -442,28 +495,38 @@ function openInspectModal(item) {
 
 function closeModal() {
   modalOverlay.classList.add('hidden');
+  if (modalBlobUrl) {
+    URL.revokeObjectURL(modalBlobUrl);
+    modalBlobUrl = null;
+  }
 }
 
 // Event Listeners
 btnSelectFiles.addEventListener('click', () => fileInput.click());
 btnSelectFolder.addEventListener('click', () => folderInput.click());
 
-fileInput.addEventListener('change', (e) => {
+fileInput.addEventListener('change', async (e) => {
   const files = Array.from(e.target.files || []).map((file) => ({
     file,
     relativePath: file.name
   }));
-  ingestFiles(files);
-  fileInput.value = '';
+  try {
+    await ingestFiles(files);
+  } finally {
+    fileInput.value = '';
+  }
 });
 
-folderInput.addEventListener('change', (e) => {
+folderInput.addEventListener('change', async (e) => {
   const files = Array.from(e.target.files || []).map((file) => ({
     file,
     relativePath: file.webkitRelativePath || file.name
   }));
-  ingestFiles(files);
-  folderInput.value = '';
+  try {
+    await ingestFiles(files);
+  } finally {
+    folderInput.value = '';
+  }
 });
 
 // Drag & drop (supports both files and folders)
